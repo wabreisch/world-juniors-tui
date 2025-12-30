@@ -206,6 +206,9 @@ const parseGameDate = (game: GameSummary): Date | null => {
 
 const formatGameLine = (game: GameSummary): string => {
   const date = parseGameDate(game);
+  const dayLabel = date
+    ? date.toLocaleDateString([], { month: "short", day: "2-digit" })
+    : "TBD";
   const time = date
     ? date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
     : "TBD";
@@ -216,7 +219,7 @@ const formatGameLine = (game: GameSummary): string => {
   const status = game.Status ?? "";
   const venue = game.Venue ? ` | ${game.Venue}` : "";
 
-  return `${time} ${guestCode} ${guestPoints} - ${homePoints} ${homeCode} ${status}${venue}`;
+  return `${dayLabel} ${time} ${guestCode} ${guestPoints} - ${homePoints} ${homeCode} ${status}${venue}`;
 };
 
 const formatScoringLines = (state: GameState): string[] => {
