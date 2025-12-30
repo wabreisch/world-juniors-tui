@@ -1,0 +1,19 @@
+{
+  "name": "world-juniors-tui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "blessed": "^0.1.81"
+  },
+  "devDependencies": {
+    "@types/blessed": "^0.1.25",
+    "tsx": "^4.7.1",
+    "typescript": "^5.4.0"
+  }
+}
